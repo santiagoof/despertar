@@ -1,4 +1,4 @@
-// Cifra el contenido (fuente/contenido.js + fuente/guia.js) con tu contraseña
+// Cifra el contenido (docs/datos/contenido.js + docs/datos/guia.js) con tu contraseña
 // y escribe docs/datos/cifrado.js, que es lo único que se sube a internet.
 //
 // Uso (desde la carpeta del proyecto):
@@ -20,8 +20,8 @@ const ITER = 600000;
 function cargarDatos() {
   const ctx = { window: {} };
   vm.createContext(ctx);
-  for (const f of ["contenido.js", "guia.js"]) vm.runInContext(readFileSync(join(RAIZ, "fuente", f), "utf8"), ctx);
-  if (!ctx.window.CONTENIDO || !ctx.window.GUIA) throw new Error("No encontré CONTENIDO o GUIA en la carpeta fuente/");
+  for (const f of ["contenido.js", "guia.js"]) vm.runInContext(readFileSync(join(RAIZ, "docs", "datos", f), "utf8"), ctx);
+  if (!ctx.window.CONTENIDO || !ctx.window.GUIA) throw new Error("No encontré CONTENIDO o GUIA en la carpeta docs/datos/");
   return { CONTENIDO: ctx.window.CONTENIDO, GUIA: ctx.window.GUIA };
 }
 

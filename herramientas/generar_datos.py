@@ -1,5 +1,5 @@
 """
-Lee Despertar.xlsx y genera fuente/contenido.js con el texto ORIGINAL
+Lee Despertar.xlsx y genera docs/datos/contenido.js con el texto ORIGINAL
 de cada hoja, celda por celda, sin cambiar nada (es el respaldo).
 
 Uso (desde la carpeta del proyecto):
@@ -18,7 +18,7 @@ import openpyxl
 
 RAIZ = Path(__file__).resolve().parent.parent
 EXCEL = RAIZ / "Despertar.xlsx"
-SALIDA = RAIZ / "fuente" / "contenido.js"
+SALIDA = RAIZ / "docs" / "datos" / "contenido.js"
 
 
 def texto_celda(c):
