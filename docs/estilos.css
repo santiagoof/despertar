@@ -319,3 +319,10 @@ mark { background: var(--durazno); color: var(--texto); border-radius: 4px; padd
 .candado-caja .recordar { display: flex; gap: 8px; align-items: center; font-size: 13.5px; color: var(--suave); align-self: flex-start; }
 .candado-caja .boton { width: 100%; height: 48px; }
 .candado-caja .error { margin: 0; min-height: 1.2em; color: #c0392b; font-size: 13.5px; }
+
+/* Tarjetas por estado: hechas (verde) vs pendientes (gris) */
+.curso .cat { color: var(--suave); }
+.curso.hecho .estado { background: var(--verde); color: #fff; }
+.curso.pendiente .badge { filter: grayscale(1); opacity: .75; }
+.curso.pendiente h3 { color: color-mix(in srgb, var(--texto) 80%, transparent); }
+.curso.pendiente.actual .estado { background: var(--negro); color: var(--sobre-negro); }

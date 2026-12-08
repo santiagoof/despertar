@@ -68,7 +68,8 @@ function iniciarApp() {
   function tarjetaCurso(e, act) {
     const h = hechos.has(e.numero), a = e.numero === act, g = e.g;
     const estado = h ? `<span class="pildora estado">✓ Hecho</span>` : a ? `<span class="pildora estado">▶ Aquí vas</span>` : `<span class="pildora estado">Pendiente</span>`;
-    return `<a class="curso c-${e.cat.color}${h ? " hecho" : ""}${a ? " actual" : ""}" href="#/e/${e.numero}">
+    // Color por estado: hechos en verde, pendientes en gris (la categoría se ve en la etiqueta).
+    return `<a class="curso ${h ? "c-menta hecho" : "c-gris pendiente"}${a ? " actual" : ""}" href="#/e/${e.numero}">
       <div class="arriba"><span class="badge">${e.cat.icono}</span><span class="cat">${esc(e.cat.nombre)}</span>${estado}</div>
       <h3><span class="num">${e.numero}.</span>${esc(e.titulo)}</h3>
       ${g.idea ? `<p>${esc(g.idea)}</p>` : ""}
