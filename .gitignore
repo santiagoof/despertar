@@ -1,0 +1,6 @@
+# Nada de esto se sube a internet (es el contenido sin cifrar):
+Despertar.xlsx
+~$*.xlsx
+fuente/
+.claude/
+__pycache__/

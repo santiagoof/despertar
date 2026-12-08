@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Despertar</title>
+  <meta name="theme-color" content="#f6f1ea">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icono.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icono.svg">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <script>
+    // Aplica el tema guardado antes de pintar (evita parpadeo).
+    try { if (localStorage.getItem("despertar.tema") === "oscuro") document.documentElement.dataset.tema = "oscuro"; } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <div class="marco">
+    <aside class="lateral">
+      <a href="#/" class="logo"><span class="logo-ico">✦</span><span class="logo-txt">Despertar</span></a>
+      <nav class="menu">
+        <a href="#/" data-ruta="inicio"><span class="i">🏠</span><span>Panel</span></a>
+        <a href="#/entrenamientos" data-ruta="entrenamientos"><span class="i">📚</span><span>Entrenamientos</span></a>
+        <a href="#/situaciones" data-ruta="situaciones"><span class="i">🧭</span><span>¿Qué hago si…?</span></a>
+        <a href="#/rutina" data-ruta="rutina"><span class="i">🕰️</span><span>Rutina del día</span></a>
+        <a href="#/decretos" data-ruta="decretos"><span class="i">📜</span><span>Decretos</span></a>
+      </nav>
+      <div class="menu menu-abajo">
+        <a href="#/respaldo" data-ruta="respaldo"><span class="i">💾</span><span>Respaldo</span></a>
+        <button type="button" class="tema" id="tema"><span class="i">🌙</span><span>Modo oscuro</span></button>
+      </div>
+    </aside>
+
+    <div class="contenido">
+      <header class="superior">
+        <form class="busqueda" id="form-buscar" role="search">
+          <span aria-hidden="true">🔍</span>
+          <input id="buscar-global" type="search" placeholder="Buscar en todo… (ej. oro, dormir, 4-4-4-4)" autocomplete="off" aria-label="Buscar">
+        </form>
+        <button type="button" class="tema-movil" id="tema-movil" aria-label="Cambiar tema">🌙</button>
+      </header>
+      <main id="app" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <nav class="nav-movil">
+    <a href="#/" data-ruta="inicio"><span>🏠</span>Panel</a>
+    <a href="#/entrenamientos" data-ruta="entrenamientos"><span>📚</span>Lecciones</a>
+    <a href="#/situaciones" data-ruta="situaciones"><span>🧭</span>Qué hago</a>
+    <a href="#/rutina" data-ruta="rutina"><span>🕰️</span>Rutina</a>
+    <a href="#/decretos" data-ruta="decretos"><span>📜</span>Decretos</a>
+  </nav>
+
+  <div id="aviso" class="aviso" role="status" aria-live="polite"></div>
+
+  <section id="candado" class="candado" hidden>
+    <form class="candado-caja" autocomplete="on">
+      <div class="logo-ico grande">✦</div>
+      <h1>Despertar</h1>
+      <p class="nota">Contenido privado. Escribe tu contraseña.</p>
+      <input type="text" name="username" value="despertar" autocomplete="username" hidden>
+      <input type="password" name="password" autocomplete="current-password" placeholder="Contraseña" required aria-label="Contraseña">
+      <label class="recordar"><input type="checkbox" id="recordar" checked> Recordar en este dispositivo</label>
+      <button class="boton" type="submit">Entrar</button>
+      <p class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <script src="datos/cifrado.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
