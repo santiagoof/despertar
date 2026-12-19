@@ -326,3 +326,31 @@ mark { background: var(--durazno); color: var(--texto); border-radius: 4px; padd
 .curso.pendiente .badge { filter: grayscale(1); opacity: .75; }
 .curso.pendiente h3 { color: color-mix(in srgb, var(--texto) 80%, transparent); }
 .curso.pendiente.actual .estado { background: var(--negro); color: var(--sobre-negro); }
+
+/* ================= Lector de voz ================= */
+.leyendo { background: color-mix(in srgb, var(--durazno) 75%, transparent) !important; box-shadow: 0 0 0 3px var(--durazno); border-radius: 12px; transition: background .2s, box-shadow .2s; }
+li.leyendo, .idea.leyendo, h1.leyendo, .bloque-tit.leyendo { padding-right: 8px; }
+.voz-barra {
+  position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
+  bottom: calc(78px + env(safe-area-inset-bottom)); width: min(620px, calc(100% - 20px));
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px;
+  padding: 10px 12px 10px 16px; border-radius: 22px; background: var(--negro); color: var(--sobre-negro);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .25);
+}
+@media (min-width: 900px) { .voz-barra { bottom: 22px; left: calc(50% + 116px); } }
+.voz-info { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; min-width: 0; }
+.voz-onda { display: inline-flex; gap: 3px; align-items: flex-end; height: 16px; }
+.voz-onda i { width: 3px; border-radius: 2px; background: var(--durazno); animation: onda 1s ease-in-out infinite; }
+.voz-onda i:nth-child(2) { animation-delay: .2s; } .voz-onda i:nth-child(3) { animation-delay: .4s; }
+@keyframes onda { 0%, 100% { height: 4px; } 50% { height: 16px; } }
+.voz-barra.pausado .voz-onda i { animation: none; height: 4px; }
+.voz-ctrl { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.voz-ctrl button { min-width: 38px; height: 38px; padding: 0 8px; border-radius: 999px; color: inherit; font-size: 15px; }
+.voz-ctrl button:hover { background: color-mix(in srgb, var(--sobre-negro) 14%, transparent); }
+.voz-ctrl .voz-play { background: var(--sobre-negro); color: var(--negro); font-size: 16px; }
+.voz-ctrl .voz-play:hover { background: var(--sobre-negro); opacity: .9; }
+.voz-ctrl .voz-vel { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.voz-sel { max-width: 150px; height: 34px; border-radius: 999px; border: 1px solid color-mix(in srgb, var(--sobre-negro) 30%, transparent); background: transparent; color: inherit; font: inherit; font-size: 12px; padding: 0 8px; }
+.voz-sel option { color: #000; }
+@media (max-width: 480px) { .voz-sel { max-width: 110px; } .voz-ctrl button { min-width: 34px; } }
+@media print { .voz-barra { display: none !important; } }

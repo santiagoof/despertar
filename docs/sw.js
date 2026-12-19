@@ -1,7 +1,7 @@
 // Permite abrir la app sin internet después de la primera visita.
 // Estrategia: primero la red (para ver siempre lo último), si no hay red, la copia guardada.
-const CACHE = "despertar-v5";
-const ARCHIVOS = ["./", "index.html", "estilos.css", "app.js", "datos/contenido.js", "datos/guia.js", "icono.svg", "manifest.webmanifest"];
+const CACHE = "despertar-v6";
+const ARCHIVOS = ["./", "index.html", "estilos.css", "app.js", "voz.js", "datos/contenido.js", "datos/guia.js", "icono.svg", "manifest.webmanifest"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)));

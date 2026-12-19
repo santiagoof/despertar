@@ -88,13 +88,13 @@ function iniciarApp() {
   function decretoHTML(d, e, enlace = true) {
     return `<div class="decreto ${e ? "c-" + e.cat.color : ""}">
       <div class="nombre"><span>${esc(d.nombre || "Decreto")}</span><button class="copiar" data-copiar="${esc(d.texto)}">Copiar</button></div>
-      <blockquote>${esc(d.texto)}</blockquote>
+      <blockquote data-voz data-pre="${esc(d.nombre || "Decreto")}">${esc(d.texto)}</blockquote>
       ${e && enlace ? `<a class="origen" href="#/e/${e.numero}">${e.cat.icono} ${e.numero}. ${esc(e.titulo)} →</a>` : ""}
     </div>`;
   }
   const esTitulo = (t) => t.length < 90 && !t.includes("\n");
   const originalHTML = (hoja) => `<div class="original">${hoja.bloques.map((b) =>
-    `<div class="bloque${esTitulo(b.texto.trim()) ? " titulo" : ""}"><span class="celda">${esc(b.celda)}</span>${esc(b.texto)}</div>`).join("")}</div>`;
+    `<div class="bloque${esTitulo(b.texto.trim()) ? " titulo" : ""}"><span class="celda">${esc(b.celda)}</span><span data-voz>${esc(b.texto)}</span></div>`).join("")}</div>`;
   const enlaceFuente = (n) => { const e = porNumero(n); return e ? `<a href="#/e/${n}">${e.cat.icono} ${n}. ${esc(e.titulo)}</a>` : ""; };
 
   function anillo(valor, total) {
@@ -194,21 +194,22 @@ function iniciarApp() {
       cuerpo = `<div class="apilado"><p class="nota" style="margin:0">Texto completo tal cual está en tu Excel (hoja «${esc(e.hoja)}»).</p>${originalHTML(e)}</div>`;
     } else {
       cuerpo = `<div class="apilado">
-        ${g.tarea ? `<div class="caja tarea ${cc}"><div class="bloque-tit"><span style="background:var(--panel)">💼</span>Tarea</div>${esc(g.tarea)}</div>` : ""}
-        ${g.claves?.length ? `<div class="caja ${cc}"><div class="bloque-tit"><span>💡</span>Puntos clave</div><ul class="puntos">${g.claves.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
-        ${g.practica?.length ? `<div class="caja ${cc}"><div class="bloque-tit"><span>📝</span>Qué hacer (práctica)</div><ol class="pasos">${g.practica.map((c) => `<li>${esc(c)}</li>`).join("")}</ol></div>` : ""}
-        ${g.decretos?.length ? `<div><div class="bloque-tit ${cc}"><span>📜</span>Frases y decretos</div><div class="apilado" style="gap:12px">${g.decretos.map((d) => decretoHTML(d, e, false)).join("")}</div></div>` : ""}
+        ${g.tarea ? `<div class="caja tarea ${cc}"><div class="bloque-tit"><span style="background:var(--panel)">💼</span>Tarea</div><div data-voz data-pre="Tarea">${esc(g.tarea)}</div></div>` : ""}
+        ${g.claves?.length ? `<div class="caja ${cc}"><div class="bloque-tit"><span>💡</span><span data-voz>Puntos clave</span></div><ul class="puntos">${g.claves.map((c) => `<li data-voz>${esc(c)}</li>`).join("")}</ul></div>` : ""}
+        ${g.practica?.length ? `<div class="caja ${cc}"><div class="bloque-tit"><span>📝</span><span data-voz>Qué hacer. Práctica</span></div><ol class="pasos">${g.practica.map((c, i) => `<li data-voz data-pre="Paso ${i + 1}">${esc(c)}</li>`).join("")}</ol></div>` : ""}
+        ${g.decretos?.length ? `<div><div class="bloque-tit ${cc}"><span>📜</span><span data-voz>Frases y decretos</span></div><div class="apilado" style="gap:12px">${g.decretos.map((d) => decretoHTML(d, e, false)).join("")}</div></div>` : ""}
       </div>`;
     }
     return `
       <section class="hero ${cc}">
         <div class="migas"><a class="pildora" href="#/entrenamientos">← Entrenamientos</a><span class="pildora">${e.cat.icono} ${esc(e.cat.nombre)}</span><span class="pildora">#${n}</span></div>
-        <h1>${esc(e.titulo)}</h1>
-        ${g.idea ? `<p class="idea">${esc(g.idea)}</p>` : `<div style="height:14px"></div>`}
+        <h1 data-voz data-pre="Entrenamiento ${n}">${esc(e.titulo)}</h1>
+        ${g.idea ? `<p class="idea" data-voz>${esc(g.idea)}</p>` : `<div style="height:14px"></div>`}
         <div class="acciones">
           ${tieneResumen ? `<div class="pestanas" role="tablist">
             <button class="${tab === "resumen" ? "activo" : ""}" data-ir="#/e/${n}">Resumen</button>
             <button class="${tab === "original" ? "activo" : ""}" data-ir="#/e/${n}/original">Texto original</button></div>` : ""}
+          <button class="boton claro" id="escuchar" type="button">🔊 Escuchar ${tab === "original" ? "texto original" : "resumen"}</button>
           <button class="boton ${h ? "claro" : ""}" data-hecho="${n}">${h ? "✓ Hecho" : "Marcar como hecho"}</button>
         </div>
       </section>
@@ -389,9 +390,15 @@ function iniciarApp() {
 
   // ---------- eventos ----------
   app.addEventListener("click", (ev) => {
+    if (Voz.activo && !ev.target.closest("a, button, input, select")) {
+      const v = ev.target.closest("[data-voz]") || ev.target.closest("li, .bloque, .decreto")?.querySelector("[data-voz]");
+      if (v && Voz.tocar(v)) return;
+    }
     const t = ev.target.closest("button, input");
     if (!t) return;
-    if (t.dataset.copiar != null) {
+    if (t.id === "escuchar") {
+      Voz.alternar(app, t);
+    } else if (t.dataset.copiar != null) {
       ev.preventDefault();
       navigator.clipboard?.writeText(t.dataset.copiar).then(() => aviso("Copiado ✓"), () => aviso("No se pudo copiar"));
     } else if (t.dataset.hecho) {
@@ -419,7 +426,7 @@ function iniciarApp() {
     }
   });
 
-  window.addEventListener("hashchange", render);
+  window.addEventListener("hashchange", () => { Voz.detener(); render(); });
   render();
 
 }
